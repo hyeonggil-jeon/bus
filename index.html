@@ -1,1 +1,607 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리 집 행복 발전소 | 은찬이와 은진이네</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons for beautiful mobile-friendly graphics -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Gowun Dodum for warm family feel) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-family-warm {
+            font-family: 'Gowun Dodum', sans-serif;
+        }
+        /* Custom scrollbar for clean aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        /* Smooth transitions */
+        .page-transition {
+            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-amber-50/40 text-slate-800 min-h-screen flex flex-col pb-20">
+
+    <!-- Header (상단 고정 프로필) -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-amber-100 sticky top-0 z-40 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl">🏡</span>
+            <div>
+                <h1 class="font-family-warm font-bold text-lg text-amber-800">은찬·은진 하우스</h1>
+                <p class="text-[10px] text-slate-400 tracking-wider">SILVER CLOVER FAMILY</p>
+            </div>
+        </div>
+        <div class="flex space-x-3">
+            <button onclick="showSection('settings')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-amber-100 hover:text-amber-700 transition">
+                <i class="fa-solid fa-heart-pulse animate-pulse text-rose-500"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-md mx-auto w-full px-4 py-6">
+
+        <!-- 1. HOME SECTION -->
+        <section id="sec-home" class="page-transition space-y-6">
+            <!-- Hero Card -->
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-amber-200 via-orange-100 to-amber-100 p-6 shadow-md border border-white/50">
+                <div class="absolute top-0 right-0 opacity-10 text-9xl transform translate-x-10 translate-y-5">
+                    👨‍👩‍👧‍👦
+                </div>
+                <div class="relative z-10 space-y-3">
+                    <span class="bg-white/75 text-amber-800 text-xs font-bold px-3 py-1 rounded-full border border-amber-200">우리의 행복 기록</span>
+                    <h2 class="text-2xl font-family-warm font-bold text-slate-800 leading-tight">
+                        사랑하는 우리 가족<br>은찬이와 은진이네 🍀
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        든든한 아내, 씩씩한 8살 은찬이, 애교 만점 5살 은진이와 함께 만들어가는 눈부신 하루하루를 차곡차곡 담아둡니다.
+                    </p>
+                    <div class="pt-2 flex items-center space-x-2 text-xs text-amber-900/80 font-medium">
+                        <i class="fa-solid fa-calendar-day"></i>
+                        <span id="live-date">2026년 5월 21일 목요일</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 오늘의 가족 한마디 (랜덤 메시지 카드) -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+                <div class="flex items-center justify-between mb-3 border-b border-dashed border-slate-100 pb-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-lg">✨</span>
+                        <h3 class="font-bold text-sm text-slate-700 font-family-warm">오늘의 아빠 생각</h3>
+                    </div>
+                    <button onclick="changeQuote()" class="text-xs text-amber-600 hover:underline">
+                        <i class="fa-solid fa-rotate-right mr-1"></i>새로운 생각
+                    </button>
+                </div>
+                <p id="family-quote" class="text-sm text-slate-600 italic leading-relaxed min-h-[40px] flex items-center justify-center text-center">
+                    "은찬아, 은진아! 아빠가 너희들을 온 마음 다해 사랑해. 건강하고 멋지게 자라줘서 항상 고마워."
+                </p>
+            </div>
+
+            <!-- 미니 정보 판넬 -->
+            <div class="grid grid-cols-2 gap-3">
+                <div onclick="showSection('family')" class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100 text-center cursor-pointer hover:bg-rose-100/50 transition">
+                    <span class="text-2xl block mb-1">👩‍👦‍👧</span>
+                    <span class="text-xs font-bold text-rose-800 block">우리가족 소개</span>
+                    <span class="text-[10px] text-rose-500">성격, 취미, 한마디</span>
+                </div>
+                <div onclick="showSection('gallery')" class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100 text-center cursor-pointer hover:bg-emerald-100/50 transition">
+                    <span class="text-2xl block mb-1">📸</span>
+                    <span class="text-xs font-bold text-emerald-800 block">포토 앨버</span>
+                    <span class="text-[10px] text-emerald-500">기억하고 싶은 순간들</span>
+                </div>
+            </div>
+
+            <!-- 최근 올라온 추억 피드 (가상의 타임라인) -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-slate-800 font-family-warm text-base flex items-center">
+                    <i class="fa-solid fa-clock-rotate-left mr-2 text-amber-500"></i>최근 소식 피드
+                </h3>
+                
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">나들이</span>
+                        <span class="text-[11px] text-slate-400">어제</span>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">은찬이 자전거 성공하던 날 🚲</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        8살 은찬이가 드디어 보조바퀴 없이 두발 자전거 타기에 성공했습니다! 몇 번 넘어지면서도 끝까지 다시 일어나는 씩씩한 아들 모습에 감동했네요. 5살 은진이는 씽씽이 타며 오빠 옆에서 춤을 추며 응원해주었답니다.
+                    </p>
+                    <div class="rounded-xl overflow-hidden bg-slate-100 h-32 flex items-center justify-center relative">
+                        <!-- Inline SVG Placeholder representing bicycle ride with kids -->
+                        <svg class="w-full h-full object-cover" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="400" height="200" fill="#E2E8F0"/>
+                            <circle cx="200" cy="100" r="50" fill="#CBD5E1"/>
+                            <path d="M150 140 L250 140 M180 140 L195 110 L210 140 M195 110 L215 90" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                            <text x="50%" y="85%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-size="14" font-weight="bold">은찬이 두발자전거 마스터 🚴‍♂️</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">일상</span>
+                        <span class="text-[11px] text-slate-400">3일 전</span>
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-800">은진이의 봄꽃 그림 자랑 🎨</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        우리 집의 귀여운 5살 애교쟁이 은진이가 어린이집에서 고사리 같은 손바닥에 알록달록 물감을 묻혀 벚꽃 나무를 그려 왔어요. 오빠한테 보여주며 "은진이가 만든 예쁜 나무야!" 하고 으쓱하는 모습이 얼마나 귀엽던지요!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FAMILY MEMBERS SECTION -->
+        <section id="sec-family" class="page-transition hidden space-y-6">
+            <div class="text-center space-y-1">
+                <h2 class="text-xl font-family-warm font-bold text-slate-800">우리 식구를 소개합니다</h2>
+                <p class="text-xs text-slate-500">한 사람 한 사람 우주만큼 소중한 우리 집 구성원들</p>
+            </div>
+
+            <!-- 아내 카드 -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-4">
+                <div class="w-20 h-20 rounded-full bg-rose-100 flex items-center justify-center text-4xl shadow-inner shrink-0 relative border-2 border-rose-300">
+                    👩🏻
+                    <span class="absolute bottom-0 right-0 bg-rose-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">Wife</span>
+                </div>
+                <div class="flex-grow text-center md:text-left space-y-2">
+                    <div class="flex items-center justify-center md:justify-start space-x-2">
+                        <h3 class="font-bold text-slate-800 text-base">지혜롭고 따뜻한 아내</h3>
+                        <span class="text-xs text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">우리집 대장</span>
+                    </div>
+                    <p class="text-xs text-slate-500">"가정의 편안한 안식처이자 따뜻한 엄마. 은찬이와 은진이의 마음을 가장 잘 이해하고 감싸 안아주는 훌륭한 파트너입니다."</p>
+                    <div class="flex flex-wrap gap-1 justify-center md:justify-start text-[11px] text-slate-600">
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#지혜로움</span>
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#요리여왕👩‍🍳</span>
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#은찬은진_마음보호막</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 첫째 아들 은찬 (8세) -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-4">
+                <div class="w-20 h-20 rounded-full bg-blue-100 flex items-center justify-center text-4xl shadow-inner shrink-0 relative border-2 border-blue-300">
+                    👦🏻
+                    <span class="absolute bottom-0 right-0 bg-blue-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">8살</span>
+                </div>
+                <div class="flex-grow text-center md:text-left space-y-2">
+                    <div class="flex items-center justify-center md:justify-start space-x-2">
+                        <h3 class="font-bold text-slate-800 text-base">첫째 아들 (은찬)</h3>
+                        <span class="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">멋진 초등형아</span>
+                    </div>
+                    <p class="text-xs text-slate-500">"올해 어엿한 초등학생이 된 8살 은찬이! 태권도와 레고 조립을 참 좋아하고, 장난꾸러기 같지만 동생 은진이를 보이지 않게 챙겨주는 의젓한 오빠랍니다."</p>
+                    <div class="flex flex-wrap gap-1 justify-center md:justify-start text-[11px] text-slate-600">
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#태권도소년🥋</span>
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#레고장인</span>
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#은진이오빠👦🏻</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 둘째 딸 은진 (5세) -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-4">
+                <div class="w-20 h-20 rounded-full bg-amber-100 flex items-center justify-center text-4xl shadow-inner shrink-0 relative border-2 border-amber-300">
+                    👧🏻
+                    <span class="absolute bottom-0 right-0 bg-amber-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">5살</span>
+                </div>
+                <div class="flex-grow text-center md:text-left space-y-2">
+                    <div class="flex items-center justify-center md:justify-start space-x-2">
+                        <h3 class="font-bold text-slate-800 text-base">둘째 딸 (은진)</h3>
+                        <span class="text-xs text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">애교덩어리</span>
+                    </div>
+                    <p class="text-xs text-slate-500">"웃음 장벽이 매우 낮고 하루 종일 예쁜 말과 애교로 집안을 들썩이게 만드는 5살 공주님! 은찬 오빠가 하는 모든 일을 다 따라 하고 싶어 해요."</p>
+                    <div class="flex flex-wrap gap-1 justify-center md:justify-start text-[11px] text-slate-600">
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#애교쟁이💕</span>
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#핑크가좋아🎀</span>
+                        <span class="bg-slate-100 px-2 py-0.5 rounded">#오빠따라쟁이</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 아빠 한마디 -->
+            <div class="bg-gradient-to-r from-amber-800 to-amber-700 text-amber-50 rounded-2xl p-5 shadow-md">
+                <div class="flex items-center space-x-3 mb-2">
+                    <span class="text-3xl">👨🏻‍💻</span>
+                    <div>
+                        <h4 class="font-bold text-sm">아빠의 따뜻한 기록 소망</h4>
+                        <p class="text-[10px] text-amber-200">매일 소소하지만 행복한 우리 이야기</p>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed text-amber-100">
+                    "은찬이와 은진이의 어릴 적 이 예쁘고 소중한 날들을 조금이라도 더 기록하고 간직하고 싶어서 만들었습니다. 훗날 아이들이 이 일기장을 보면서 우리가 얼마나 많은 사랑을 주고받았는지 기억하길 바랍니다."
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. GALLERY SECTION -->
+        <section id="sec-gallery" class="page-transition hidden space-y-6">
+            <div class="text-center space-y-1">
+                <h2 class="text-xl font-family-warm font-bold text-slate-800">우리의 일상 앨범</h2>
+                <p class="text-xs text-slate-500">사랑스러운 아이들과 아내의 소중한 순간들</p>
+            </div>
+
+            <!-- 갤러리 탭 필터 (모바일 터치 편의 최적화) -->
+            <div class="flex space-x-2 overflow-x-auto pb-2 scrollbar-none">
+                <button onclick="filterGallery('all')" id="tab-all" class="gallery-tab px-4 py-1.5 bg-amber-500 text-white rounded-full text-xs font-bold shrink-0 shadow-sm transition">전체보기</button>
+                <button onclick="filterGallery('family')" id="tab-family" class="gallery-tab px-4 py-1.5 bg-white text-slate-500 border border-slate-200 rounded-full text-xs font-bold shrink-0 transition">가족전체</button>
+                <button onclick="filterGallery('son')" id="tab-son" class="gallery-tab px-4 py-1.5 bg-white text-slate-500 border border-slate-200 rounded-full text-xs font-bold shrink-0 transition">은찬👦🏻</button>
+                <button onclick="filterGallery('daughter')" id="tab-daughter" class="gallery-tab px-4 py-1.5 bg-white text-slate-500 border border-slate-200 rounded-full text-xs font-bold shrink-0 transition">은진👧🏻</button>
+            </div>
+
+            <!-- 갤러리 그리드 -->
+            <div id="gallery-grid" class="grid grid-cols-2 gap-3">
+                <!-- 이미지 1 (가족 전체) -->
+                <div class="gallery-item family bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                    <div class="aspect-square bg-slate-100 flex items-center justify-center relative">
+                        <svg class="w-full h-full object-cover" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="150" height="150" fill="#FFE4E6"/>
+                            <text x="50%" y="45%" text-anchor="middle" font-size="28">👨‍👩‍👧‍👦</text>
+                            <text x="50%" y="75%" text-anchor="middle" font-size="10" fill="#BE123C" font-weight="bold">벚꽃가족나들이</text>
+                        </svg>
+                    </div>
+                    <div class="p-2 space-y-1">
+                        <span class="text-[9px] text-rose-500 font-bold bg-rose-50 px-1.5 py-0.5 rounded">가족</span>
+                        <h4 class="font-bold text-xs text-slate-800 truncate">봄바람 휘날리며🌸</h4>
+                        <p class="text-[10px] text-slate-400">2026.04</p>
+                    </div>
+                </div>
+
+                <!-- 이미지 2 (첫째 아들) -->
+                <div class="gallery-item son bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                    <div class="aspect-square bg-slate-100 flex items-center justify-center relative">
+                        <svg class="w-full h-full object-cover" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="150" height="150" fill="#E0F2FE"/>
+                            <text x="50%" y="45%" text-anchor="middle" font-size="28">👦🏻🎒</text>
+                            <text x="50%" y="75%" text-anchor="middle" font-size="10" fill="#0369A1" font-weight="bold">초등학교 등교길</text>
+                        </svg>
+                    </div>
+                    <div class="p-2 space-y-1">
+                        <span class="text-[9px] text-blue-500 font-bold bg-blue-50 px-1.5 py-0.5 rounded">은찬</span>
+                        <h4 class="font-bold text-xs text-slate-800 truncate">은찬이 첫 등교🎒</h4>
+                        <p class="text-[10px] text-slate-400">2026.03</p>
+                    </div>
+                </div>
+
+                <!-- 이미지 3 (둘째 딸) -->
+                <div class="gallery-item daughter bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                    <div class="aspect-square bg-slate-100 flex items-center justify-center relative">
+                        <svg class="w-full h-full object-cover" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="150" height="150" fill="#FEF3C7"/>
+                            <text x="50%" y="45%" text-anchor="middle" font-size="28">👧🏻🎂</text>
+                            <text x="50%" y="75%" text-anchor="middle" font-size="10" fill="#B45309" font-weight="bold">다섯돌 생일잔치</text>
+                        </svg>
+                    </div>
+                    <div class="p-2 space-y-1">
+                        <span class="text-[9px] text-amber-500 font-bold bg-amber-50 px-1.5 py-0.5 rounded">은진</span>
+                        <h4 class="font-bold text-xs text-slate-800 truncate">은진공주 5세 탄생일</h4>
+                        <p class="text-[10px] text-slate-400">2025.11</p>
+                    </div>
+                </div>
+
+                <!-- 이미지 4 (남매 투샷) -->
+                <div class="gallery-item family bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm flex flex-col">
+                    <div class="aspect-square bg-slate-100 flex items-center justify-center relative">
+                        <svg class="w-full h-full object-cover" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="150" height="150" fill="#F0FDF4"/>
+                            <text x="50%" y="45%" text-anchor="middle" font-size="28">🧑‍🤝‍🧑🍉</text>
+                            <text x="50%" y="75%" text-anchor="middle" font-size="10" fill="#15803D" font-weight="bold">할머니댁 마당</text>
+                        </svg>
+                    </div>
+                    <div class="p-2 space-y-1">
+                        <span class="text-[9px] text-green-500 font-bold bg-green-50 px-1.5 py-0.5 rounded">가족</span>
+                        <h4 class="font-bold text-xs text-slate-800 truncate">은찬이랑 은진이 마당놀이</h4>
+                        <p class="text-[10px] text-slate-400">2025.08</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GUESTBOOK (MEMORIES) SECTION -->
+        <section id="sec-guest" class="page-transition hidden space-y-6">
+            <div class="text-center space-y-1">
+                <h2 class="text-xl font-family-warm font-bold text-slate-800">우리의 방명록</h2>
+                <p class="text-xs text-slate-500">은찬이와 은진이네 가족을 향한 응원의 한마디</p>
+            </div>
+
+            <!-- 메시지 남기기 Form -->
+            <form id="guestbook-form" onsubmit="addMemory(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 mb-1">작성자</label>
+                        <input type="text" id="guest-name" required placeholder="예: 삼촌, 아빠" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50/50">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 mb-1">받는 사람</label>
+                        <select id="guest-relation" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50/50">
+                            <option value="👪">가족 모두에게</option>
+                            <option value="❤️">엄마(아내)에게</option>
+                            <option value="👦🏻">은찬이에게</option>
+                            <option value="👧🏻">은진이에게</option>
+                            <option value="🎁">친척/지인</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1">내용</label>
+                    <textarea id="guest-text" required rows="3" placeholder="힘이 되는 따뜻한 글을 한마디 적어주세요!" class="w-full text-xs p-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 bg-slate-50/50 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-amber-600 text-white font-bold text-xs rounded-xl hover:bg-amber-700 transition flex items-center justify-center space-x-1">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>사랑 담긴 편지 쓰기</span>
+                </button>
+            </form>
+
+            <!-- 메시지 피드 리스트 -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-slate-800 text-sm font-family-warm flex items-center justify-between">
+                    <span>💌 도착한 따뜻한 한마디</span>
+                    <span id="letter-count" class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold">3개</span>
+                </h3>
+
+                <div id="guestbook-list" class="space-y-2">
+                    <!-- 기본 목 데이터 -->
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-50 flex space-x-3 items-start">
+                        <div class="w-8 h-8 rounded-full bg-rose-50 flex items-center justify-center text-sm shrink-0">❤️</div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xs text-slate-700">남편이 아내에게</span>
+                                <span class="text-[9px] text-slate-400">방금 전</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">오늘도 은찬이랑 은진이 돌보느라 너무 수고 많았어. 힘내자 사랑해 여보!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-50 flex space-x-3 items-start">
+                        <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-sm shrink-0">👦🏻</div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xs text-slate-700">이모가 은찬이에게</span>
+                                <span class="text-[9px] text-slate-400">오늘 아침</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">우리 멋진 은찬이! 초등학생이 되어서 씩씩하게 일어나는 모습 정말 의젓하더라. 선물 들고 얼른 놀러 갈게!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-50 flex space-x-3 items-start">
+                        <div class="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center text-sm shrink-0">👧🏻</div>
+                        <div class="flex-grow space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-xs text-slate-700">할머니가 은진이에게</span>
+                                <span class="text-[9px] text-slate-400">어제</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">우리 귀여운 은진이가 노래 부르는 동영상 봤단다. 목소리가 꾀꼬리 같네! 감기 조심하고 아프지 말거라.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Copyright -->
+    <footer class="bg-slate-50 border-t border-slate-100 py-6 text-center text-slate-400 text-xs">
+        <p class="font-family-warm font-bold text-slate-500 mb-1">🍀 은찬이와 은진이의 행복한 공간</p>
+        <p>&copy; 2026 Clover Family. All rights reserved.</p>
+    </footer>
+
+    <!-- Bottom Navigation Bar (모바일 전용 최적화 탭바) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-[0_-2px_10px_rgba(0,0,0,0.03)] z-50 flex justify-around items-center h-16 max-w-md mx-auto rounded-t-2xl">
+        <button onclick="showSection('home')" id="nav-home" class="flex flex-col items-center justify-center flex-1 py-1 text-amber-600">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">홈</span>
+        </button>
+        <button onclick="showSection('family')" id="nav-family" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-amber-600">
+            <i class="fa-solid fa-users text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">가족소개</span>
+        </button>
+        <button onclick="showSection('gallery')" id="nav-gallery" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-amber-600">
+            <i class="fa-solid fa-images text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">갤러리</span>
+        </button>
+        <button onclick="showSection('guest')" id="nav-guest" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-amber-600">
+            <i class="fa-solid fa-comment-dots text-lg"></i>
+            <span class="text-[10px] mt-1 font-medium">방명록</span>
+        </button>
+    </nav>
+
+    <!-- UI/UX Logic Script -->
+    <script>
+        // 오늘의 한마디 데이터베이스 (랜덤으로 노출)
+        const quotes = [
+            "\"은찬아, 은진아! 아빠가 너희들을 너무나도 사랑해. 건강하고 멋지게 자라줘서 항상 고마워.\"",
+            "\"여보, 매일 고단할 텐데 지치지 않고 든든하게 중심 지켜줘서 고마워. 주말엔 푹 쉴 수 있게 도와줄게.❤️\"",
+            "\"8살 은찬아, 초등학교 입학해서 씩씩하고 밝게 등교하는 모습이 아빠는 정말 대견해!\"",
+            "\"5살 예쁜이 은진이, 아빠가 퇴근할 때마다 귀여운 총총걸음으로 안기러 와줘서 고마워.\"",
+            "\"매일 웃음 가득 티격태격해도 세상 누구보다 소중한 내 보물들, 늘 건강하고 바르게 크자🍀\"",
+            "\"은찬이의 씩씩함과 은진이의 러블리한 매력이 가득한 우리 집, 오늘도 더 행복한 하루가 되기를!\""
+        ];
+
+        // 날짜 출력용 한글 세팅
+        function updateDate() {
+            const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1;
+            const date = now.getDate();
+            const dayName = days[now.getDay()];
+            
+            const liveDateEl = document.getElementById('live-date');
+            if (liveDateEl) {
+                liveDateEl.innerHTML = `${year}년 ${month}월 ${date}일 ${dayName}`;
+            }
+        }
+
+        // 랜덤 힐링 문구 변경
+        function changeQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            const quoteEl = document.getElementById('family-quote');
+            
+            // Fade-out-in animation feel
+            quoteEl.style.opacity = 0;
+            setTimeout(() => {
+                quoteEl.innerText = quotes[randomIndex];
+                quoteEl.style.opacity = 1;
+            }, 150);
+        }
+
+        // SPA 탭 이동 로직
+        function showSection(sectionId) {
+            // 모든 섹션 숨기기
+            const sections = ['home', 'family', 'gallery', 'guest'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`sec-${sec}`);
+                if (el) {
+                    el.classList.add('hidden');
+                }
+                
+                // 네비게이션 색상 비활성화
+                const navBtn = document.getElementById(`nav-${sec}`);
+                if (navBtn) {
+                    navBtn.classList.remove('text-amber-600');
+                    navBtn.classList.add('text-slate-400');
+                }
+            });
+
+            // 선택한 섹션 표시
+            const targetSec = document.getElementById(`sec-${sectionId}`);
+            if (targetSec) {
+                targetSec.classList.remove('hidden');
+                targetSec.style.opacity = '0';
+                setTimeout(() => { targetSec.style.opacity = '1'; }, 50);
+            }
+
+            // 선택한 네비게이션 활성화
+            const activeNavBtn = document.getElementById(`nav-${sectionId}`);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('text-amber-600');
+                activeNavBtn.classList.remove('text-slate-400');
+            }
+
+            // 스크롤 상단으로 이동
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 갤러리 이미지 필터링 로직
+        function filterGallery(category) {
+            // 모든 이미지 아이템 가져오기
+            const items = document.querySelectorAll('.gallery-item');
+            
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.classList.remove('hidden');
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                }
+            });
+
+            // 필터 탭 스타일 초기화 및 선택한 탭 활성화
+            const tabs = document.querySelectorAll('.gallery-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-amber-500', 'text-white');
+                tab.classList.add('bg-white', 'text-slate-500', 'border', 'border-slate-200');
+            });
+
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-slate-500', 'border-slate-200');
+                activeTab.classList.add('bg-amber-500', 'text-white');
+            }
+        }
+
+        // 방명록 동적 추가 로직 (Local Memory)
+        function addMemory(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('guest-name').value;
+            const relation = document.getElementById('guest-relation').value;
+            const text = document.getElementById('guest-text').value;
+            
+            if (!name || !text) return;
+
+            const listContainer = document.getElementById('guestbook-list');
+            
+            // 새 메시지 노드 생성
+            const card = document.createElement('div');
+            card.className = 'bg-amber-50/70 rounded-xl p-3 shadow-sm border border-amber-100 flex space-x-3 items-start animate-fade-in';
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(10px)';
+            card.style.transition = 'all 0.3s ease-in-out';
+
+            card.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-sm shrink-0">${relation}</div>
+                <div class="flex-grow space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-xs text-slate-700">${name}</span>
+                        <span class="text-[9px] text-slate-400">방금 전</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(text)}</p>
+                </div>
+            `;
+
+            // 맨 위에 삽입
+            listContainer.insertBefore(card, listContainer.firstChild);
+            
+            // 애니메이션 실행
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 50);
+
+            // 입력 폼 리셋
+            document.getElementById('guestbook-form').reset();
+
+            // 방명록 갯수 갱신
+            updateCount();
+        }
+
+        // HTML 태그 에스케이프 (보안 강화)
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // 방명록 갯수 카운트 갱신
+        function updateCount() {
+            const count = document.getElementById('guestbook-list').children.length;
+            document.getElementById('letter-count').innerText = `${count}개`;
+        }
+
+        // 앱 시작 시 초기화
+        window.onload = function() {
+            updateDate();
+            changeQuote();
+            // 주기적으로 날짜 갱신
+            setInterval(updateDate, 60000);
+        };
+    </script>
+</body>
+</html>
+
